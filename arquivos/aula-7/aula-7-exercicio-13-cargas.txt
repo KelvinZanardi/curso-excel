@@ -1,0 +1,9 @@
+Navio;Carga;Origem;Volumes;Valor US$;Chegada
+Porto Azul;Motores elétricos;Alemanha;12;18400,50;05/03/2027
+Estrela do Sul;Tecidos;Índia;30;9250,00;07/03/2027
+Porto Azul;Rolamentos;Japão;8;15780,25;09/03/2027
+Mar Aberto;Brinquedos;China;44;21300,00;10/03/2027
+Estrela do Sul;Válvulas;Itália;6;7420,80;12/03/2027
+Mar Aberto;Eletrônicos;China;25;48900,00;15/03/2027
+Porto Azul;Ferramentas;Alemanha;18;12650,00;18/03/2027
+Mar Aberto;Calçados;Vietnã;36;16840,40;21/03/2027
