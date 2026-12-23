@@ -45,3 +45,30 @@ details[open] summary{border-bottom:1px solid var(--linha)}
 ol li{margin:8px 0;padding-left:4px}
 @media(max-width:560px){.plan .st{width:88px;font-size:14px}.plan td>a,.plan td>span{padding:10px}body{font-size:16px}}
 @media print{header{background:none;color:#000}.bt{display:none}}
+/* figuras: recortes da planilha e desenhos do menu */
+figure{margin:12px 0 22px}figcaption{color:var(--cinza);font-size:15px;margin-top:6px;max-width:68ch}.il{display:block;font-size:14px}
+.lado{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start}.lado .rol{margin:0;max-width:100%}
+.folha{border-collapse:collapse;table-layout:fixed;width:0;font:15px/1.25 Calibri,Carlito,"Segoe UI",sans-serif;background:#fff}
+.folha th{background:#f1f4f5;color:var(--cinza);font-weight:400;font-size:13px;border:1px solid #cdd5d9;padding:2px 0;text-align:center}
+.folha th.ativo{background:#cfe6d7;color:#155633}.folha th.forte{background:var(--verde);color:#fff;font-weight:700}
+.folha td{border:1px solid #e1e6e8;padding:2px 5px;height:25px;overflow:hidden;white-space:nowrap}
+.menu{border:1px solid #c3ccd1;background:#fff;font-size:14px;line-height:1.3;min-width:190px;padding:4px 0;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.menu div{padding:5px 14px}.menu .on{background:var(--verde);color:#fff;font-weight:600}
+.faixa{border:1px solid #c3ccd1;background:#fafbfb;max-width:100%;font-size:13px}
+.guias{display:flex;gap:16px;padding:6px 12px 0;background:#eef1f2;color:#4b565d;white-space:nowrap;overflow:hidden}.guias span{padding-bottom:5px}.guias .on{color:var(--verde);font-weight:700;border-bottom:3px solid var(--verde)}
+.grs{display:flex;flex-wrap:wrap}.gr{border-right:1px solid #d9dfe2;padding:18px 12px 4px}.bts{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.b{position:relative;text-align:center;padding:3px}.b .ic{display:flex;height:30px;min-width:30px;align-items:center;justify-content:center;font-size:18px}.b .cx{border:1px solid #aab4ba;font-size:13px;padding:2px 8px;background:#fff}
+.b.on{outline:2px solid #c2410c;background:#fff;max-width:92px}.b small{display:block;font-size:12px;line-height:1.2}.b em{position:absolute;top:-13px;left:-8px;background:#c2410c;color:#fff;font:700 13px/20px "Segoe UI",sans-serif;width:20px;border-radius:50%}
+.ng{text-align:center;color:var(--cinza);font-size:12px;margin-top:5px}
+/* barra de fórmulas e telas */
+.fx{display:flex;align-items:center;gap:10px;border:1px solid #cdd5d9;border-bottom:0;font:15px/1.3 Calibri,Carlito,"Segoe UI",sans-serif;padding:4px 8px;background:#fff;min-width:min-content;white-space:nowrap}
+.fx span{border-right:1px solid #cdd5d9;padding-right:12px;min-width:44px;color:var(--cinza)}.fx i{color:var(--cinza);font-family:Georgia,serif}.fx b{color:var(--verde)}
+.tela{max-width:100%;height:auto;border:1px solid var(--linha)}
+.erros{border-collapse:collapse;font-size:16px}.erros th{background:var(--navy);color:#fff;text-align:left}.erros th,.erros td{border:1px solid var(--linha);padding:7px 12px}.erros td:first-child{font-weight:700;white-space:nowrap}
+/* teste da aula */
+.teste{border-top:3px solid var(--verde);margin-top:56px}.teste h2{margin-top:28px}.miudo{font-size:15px;color:var(--cinza)}
+.envio{background:var(--verde-claro);padding:16px 18px;max-width:none}.envio label{display:block;font-weight:600;margin-bottom:8px}.envio input{font:inherit;max-width:100%}.envio input::file-selector-button{font:inherit;font-weight:600;border:1px solid var(--verde);color:var(--verde);background:#fff;border-radius:4px;padding:8px 14px;margin-right:12px;cursor:pointer}
+.nota{display:flex;gap:22px;align-items:center;margin:26px 0 18px}.nota p{margin:0}.nota .valor{font-size:64px;line-height:1;font-weight:700;color:var(--verde);font-variant-numeric:tabular-nums}.nota .conceito{font-size:24px;font-weight:700;color:var(--navy)}
+.itens{list-style:none;padding:0;margin:0 0 18px;border-top:1px solid var(--linha)}.itens li{max-width:none;margin:0;padding:12px 0;border-bottom:1px solid var(--linha)}.itens p{margin:4px 0 0}
+.cab{display:flex;justify-content:space-between;gap:16px}.cab span{white-space:nowrap;font-weight:600}.ok .cab span{color:var(--verde)}.meio .cab span{color:#96470d}.zero .cab span{color:#a32a2a}
+figure>img{display:block;max-width:100%;height:auto;border:1px solid var(--linha);padding:8px;background:#fff}.b.txt small{font-size:13px;padding:4px 6px;max-width:110px}.b.txt.on{max-width:none}
