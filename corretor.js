@@ -46,7 +46,7 @@
         if (f.getAttribute('t') === 'shared') { if (form) grupo[si] = form; else form = grupo[si] || '?'; }
       }
       if (typeof valor === 'string' && valor.trim() === '') valor = null;
-      if (valor !== null || form !== null) cel[c.getAttribute('r')] = { valor: valor, erro: t === 'e', formula: form };
+      if (valor !== null || form !== null) cel[c.getAttribute('r')] = { valor: valor, erro: t === 'e', logico: t === 'b', formula: form };
     });
     return cel;
   }
@@ -68,12 +68,14 @@
     if (!c) return [0, 'Está vazia. ' + item.dica];
     if (c.erro) return [0, 'Mostra o erro ' + (ERROS[c.valor] || c.valor) + '. ' + item.dica];
     if (c.valor === null) return [0, 'A fórmula ainda não foi calculada. Abra o arquivo no Excel, salve e carregue de novo.'];
-    if (typeof c.valor !== 'number' || isNaN(c.valor)) return [0, 'Tem um texto, e não um número. ' + item.dica];
-    var certo = alvo.valor === null ? c.valor % 1 === 0 && c.valor >= alvo.min && c.valor <= alvo.max : igual(c.valor, alvo.valor);
+    var txt = typeof alvo.valor === 'string', logico = typeof alvo.valor === 'boolean', plano = function (t) { return String(t).trim().replace(/\s+/g, ' ').toUpperCase(); };
+    if (logico && !c.logico) return [0, 'Deveria mostrar VERDADEIRO ou FALSO. ' + item.dica];
+    if (!txt && !logico && (typeof c.valor !== 'number' || isNaN(c.valor))) return [0, 'Tem um texto, e não um número. ' + item.dica];
+    var certo = txt ? plano(c.valor) === plano(alvo.valor) : logico ? !!c.valor === alvo.valor : alvo.valor === null ? c.valor % 1 === 0 && c.valor >= alvo.min && c.valor <= alvo.max : igual(c.valor, alvo.valor);
     if (!certo && c.formula !== null) { var k = cascata(cel, alvo.cascata); certo = k !== null && igual(c.valor, k); }
-    if (!certo) return [0, 'O valor não confere. ' + item.dica];
+    if (!certo) return [0, (txt ? 'A resposta não confere. Veja também se o texto está igual ao do enunciado. ' : 'O valor não confere. ') + item.dica];
     if (c.formula === null) return [0.5, 'O valor está certo, mas foi digitado. ' + item.dica];
-    if (item.funcoes.length && !funcoes(c.formula).some(function (f) { return item.funcoes.indexOf(f) >= 0; })) return [0.5, 'O valor está certo, mas falta a função pedida. ' + item.dica];
+    if (item.funcoes.length && !(item.todas ? item.funcoes.every(function (f) { return funcoes(c.formula).indexOf(f) >= 0; }) : funcoes(c.formula).some(function (f) { return item.funcoes.indexOf(f) >= 0; }))) return [0.5, 'O valor está certo, mas falta a função pedida. ' + item.dica];
     return [1, ''];
   }
 
